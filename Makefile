@@ -1,0 +1,6 @@
+.PHONY: test
+
+test:
+	@test -z "$$(gofmt -l .)" || (echo "Run gofmt -w ." && gofmt -l . && exit 1)
+	go vet ./...
+	go test ./...
